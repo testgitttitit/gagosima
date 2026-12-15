@@ -296,8 +296,8 @@ let me = null, watchId = null, meMarker = null;
 const map = L.map("map", { zoomControl: false, attributionControl: true });
 L.control.zoom({ position: "topright" }).addTo(map);
 // CARTO 타일은 API 키가 필요해져서 OSM 기본 타일 사용 (https 페이지에서만 표시, 로컬 파일로 열면 차단될 수 있음)
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd",
+  maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
 }).addTo(map);
 const layer = L.layerGroup().addTo(map);
 let markers = [];
